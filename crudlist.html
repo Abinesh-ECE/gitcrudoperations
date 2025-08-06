@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      #t2{
+        display: none;
+      }  
+    </style>
+</head>
+<body>
+    <input type="text" id="list1">
+    <button onclick="todo()">create</button> <br>
+    <div id="t2">
+    <input type="text" id="list2" >
+    <button onclick="upd()" >up</button>
+    </div>
+    <p id="num"></p>
+    <ul id="ul1">
+    </ul>
+    <script>
+        var c=0
+        var currentLi=null
+        function todo(){
+        var input=document.getElementById("list1").value 
+        var li1=document.createElement("li")
+        li1.innerHTML=input+"<button onclick='up(event)'>update</button>"+'<button onclick="del(event)">delete</button>'
+        document.getElementById("ul1").appendChild(li1)
+        c=c+1
+        document.getElementById("num").textContent=c+"task"
+        document.getElementById("list1").value="" 
+     }
+     function del(event){
+        event.target.parentElement.remove();
+        c=c-1
+         document.getElementById("num").textContent=c+"task"
+        }
+     function up(event){
+            currentLi = event.target.parentElement;
+            var taskText = currentLi.childNodes[0].nodeValue;
+            document.getElementById("list2").value = taskText; 
+            document.getElementById("t2").style.display="block"   
+     }
+     function upd(){
+            
+                var updatedText = document.getElementById("list2").value;
+                currentLi.childNodes[0].nodeValue = updatedText; 
+                document.getElementById("t2").style.display = "none"; 
+                document.getElementById("list2").value = ""; 
+    
+       
+     }
+    </script>
+</body>
+</html>
